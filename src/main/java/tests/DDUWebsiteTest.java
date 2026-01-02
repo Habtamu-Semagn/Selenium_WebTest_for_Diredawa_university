@@ -20,13 +20,15 @@ public class DDUWebsiteTest extends BaseTest {
             testMenu(homePage);
             testFooter(homePage);
             testSocialLinks(homePage);
+            testSidebarLinks(homePage);
+            testNewsSection(homePage);
             testSearch(homePage);
 
         } catch (Exception e) {
             System.err.println("Test encountered an error: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            tearDown();
+            closeBrowser();
         }
     }
 
@@ -61,12 +63,13 @@ public class DDUWebsiteTest extends BaseTest {
     }
 
     private static void testTitle(HomePage homePage) {
-        String title = homePage.getTitle();
-        System.out.println("Page Title: " + title);
-        if (title.toLowerCase().contains("dire dawa")) {
+        String actualTitle = homePage.getTitle();
+        String expectedTitle = "dire dawa";
+        System.out.println("Page Title: " + actualTitle);
+        if (actualTitle.toLowerCase().contains(expectedTitle)) {
             System.out.println("TEST PASSED: Title contains 'Dire Dawa'");
         } else {
-            System.out.println("TEST FAILED: Title does not match. Actual: " + title);
+            System.out.println("TEST FAILED: Title does not match. Actual: " + actualTitle);
         }
     }
 
@@ -112,6 +115,55 @@ public class DDUWebsiteTest extends BaseTest {
             System.out.println("TEST PASSED: Search action performed successfully.");
         } else {
             System.out.println("TEST FAILED: Search action result unclear.");
+        }
+    }
+
+    private static void testSidebarLinks(HomePage homePage) {
+        System.out.println("Executing Sidebar Links Test...");
+
+        String[] linksToVerify = {
+                "SiMS", "DDU Mail", "CMHS Elearning", "Library Links",
+                "DDU e-SHE Portal", "Ict Academy", "ICT Support",
+                "Freshman Online Registration", "EtD-FaM Project",
+                "Staff Evaluation", "LMAS"
+        };
+
+        for (String link : linksToVerify) {
+            if (homePage.isSidebarLinkDisplayed(link)) {
+                System.out.println("TEST PASSED: Sidebar link '" + link + "' is displayed.");
+            } else {
+                System.out.println("TEST FAILED: Sidebar link '" + link + "' NOT found.");
+            }
+        }
+    }
+
+    private static void testNewsSection(HomePage homePage) {
+        System.out.println("Executing News Section (Read More) Test...");
+
+        // 1. Verify Headlines
+        String[] headlines = {
+                "Dire Dawa University and France’s Institute of Paleontology completed a joint geo-paleoanthropological research project in the Fejej area of southern Ethiopia.",
+                "ዩኒቨርሲቲው ትምህርት ክፍሎችን ከ ኢንዱስትሪዎች ጋር ለማስተሳሰር ትኩረት ሰጥቶ እንደሚሰራ አስታወቀ",
+                "የድሬዳዋ ዩኒቨርሲቲ አመራር ዩኒቨርሲቲው የገጠመውን የሰላም እጦት በመቅረፍ የተረጋጋ ዩኒቨርሲቲ እንዲሆን አስችሏል እንዲሁም በርካታ የመሰረተ ልማት ትሩፋቶችን ማስዝገብ ጀምሯል"
+        };
+
+        for (String headline : headlines) {
+            String searchSnippet = headline;
+
+            if (homePage.isTextDisplayed(searchSnippet)) {
+                System.out.println("TEST PASSED: Headline visible: \"" + searchSnippet + "...\"");
+            } else {
+                System.out.println("TEST FAILED: Headline NOT found: \"" + searchSnippet + "...\"");
+            }
+        }
+
+        // 2. Verify Read More Buttons
+        int readMoreCount = homePage.getReadMoreButtonsCount();
+        System.out.println("Found " + readMoreCount + " 'Read More' buttons.");
+        if (readMoreCount >= 3) {
+            System.out.println("TEST PASSED: At least 3 'Read More' buttons found.");
+        } else {
+            System.out.println("TEST FAILED: Expected at least 3 'Read More' buttons, found " + readMoreCount);
         }
     }
 }

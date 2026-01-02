@@ -58,7 +58,7 @@ public class HomePage {
         }
         if (locator != null) {
             try {
-                return driver.findElement(locator).getAttribute("href");
+                return driver.findElement(locator).getDomAttribute("href");
             } catch (Exception e) {
                 return "NOT_FOUND";
             }
@@ -126,6 +126,34 @@ public class HomePage {
             return driver.findElement(academicsMenu).isDisplayed();
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public boolean isSidebarLinkDisplayed(String linkText) {
+        try {
+            // Using partialLinkText coz have icons or extra whitespace
+            return driver.findElement(By.partialLinkText(linkText)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isTextDisplayed(String text) {
+        try {
+            // Check if any element contains the specific text.
+            String xpath = "//*[contains(text(),\"" + text + "\")]";
+            return driver.findElement(By.xpath(xpath)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public int getReadMoreButtonsCount() {
+        try {
+            // Find all elements with link text "Read More"
+            return driver.findElements(By.linkText("Read More")).size();
+        } catch (Exception e) {
+            return 0;
         }
     }
 }

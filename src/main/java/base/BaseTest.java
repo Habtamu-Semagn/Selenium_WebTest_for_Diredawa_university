@@ -14,7 +14,7 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
-    public static void tearDown() {
+    public static void closeBrowser() {
         if (driver != null) {
             System.out.println("Closing browser...");
             driver.quit();
